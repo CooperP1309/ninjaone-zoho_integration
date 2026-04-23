@@ -3,6 +3,16 @@
 ### Usage
 
 #### Usage Prerequisites
+- MSYS2 MINGW:
+```https://github.com/orlp/dev-on-windows/wiki/Installing-GCC--&-MSYS2```
+
+- Libs:
+  - nlohmann::json:
+    ```pacman -S mingw-w64-x86_64-nlohmann-json```
+  - libcurl:
+    ```https://everything.curl.dev/install/windows/win-msys2.html```
+
+
 To use APIs in NinjaOne, you must create a 'Client App' in the NinjaOne settings. Link for doing this will be provided, but it doesn't 
 explain the exact details required, so apply the below settings first, then follow the link if you're stuck.
 
