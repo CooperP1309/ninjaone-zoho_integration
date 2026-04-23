@@ -3,13 +3,15 @@
 #include <winsock2.h>
 #include <windows.h>
 #include <shellapi.h>
+#include <nlohmann/json.hpp>
 
 // src libs
 #include "client_credentials.h"
 #include "access_token.h"
 #include "api_caller.h"
 
-// global client credentials struct
+using json = nlohmann::json;
+
 Client_credentials client_credentials;
 
 int main() {
@@ -34,16 +36,31 @@ int main() {
 
     std::cout << "[MAIN] Access Token: " << access_token << std::endl << std::endl;
 
-    char* result_buffer = (char*)malloc(BUFFER_SIZE);
-    result_buffer[0] = '\0';
-
-    // example API call that you can make
+    /*--- GETTING NUC DETAILS ---*/
+    std::string result_buffer;
     call_api("/v2/device/2", access_token, result_buffer);
 
-    std::cout << std::endl << "[MAIN] API Response: " << std::endl << result_buffer << std::endl;
+    json response_json = json::parse(result_buffer);
+    std::cout << std::endl << "[MAIN] FETCHED DETAILS FOR THE NUC: " << std::endl << response_json.dump(4) << std::endl << std::endl;
+
+
+    /*--- GETTING OFFLINE DEVICES ---*/
+    std::string result_buffer1;
+    call_api("/v2/devices", access_token, result_buffer1);
+
+    json response_json1 = json::parse(result_buffer1);    
+    std::cout << std::endl << "[MAIN] FETCHED ALL OFFLINE DEVICE NAMES:" << std::endl <<  std::endl;
+
+    for (int i = 0; i < response_json1.size(); i++) {
+        if (response_json1[i].value("offline", false)){
+            
+            if (!response_json1[i]["displayName"].empty()) {
+                std::cout << "Device Name: " << response_json1[i]["displayName"] << std::endl;
+            }
+        }
+    }
 
     free(access_token);
-    free(result_buffer);
 
     return 0;
 }

@@ -40,8 +40,8 @@ void cleanupWinsock() {
  */
 int curl_post_request(const char* target_host, char* body, char* result_buffer) {
 
-    std::cout << "[curl_handler.h] Target Host: " << target_host << std::endl;
-    std::cout << "[curl_handler.h] Posting Body: " << body << std::endl;
+    //std::cout << "[curl_handler.h] Target Host: " << target_host << std::endl;
+    //std::cout << "[curl_handler.h] Posting Body: " << body << std::endl;
 
     // Step 1: Initialize Winsock
     if (!initWinsock()) {
@@ -83,10 +83,9 @@ int curl_post_request(const char* target_host, char* body, char* result_buffer) 
         if (res != CURLE_OK) {
             std::cerr << "[curl_handler.h] curl_easy_perform() failed: " << curl_easy_strerror(res) << std::endl;
         } else {
-            std::cout << "[curl_handler.h] HTTP Response:\n\t" << readBuffer << std::endl << std::endl;
+            //std::cout << "[curl_handler.h] HTTP Response:\n\t" << readBuffer << std::endl << std::endl;
         }
 
-        // write to result buffer
         strcpy(result_buffer, readBuffer.c_str());
 
         // Step 6: Cleanup
@@ -101,10 +100,10 @@ int curl_post_request(const char* target_host, char* body, char* result_buffer) 
     return 0;
 }
 
-int curl_get_request(const char* target_host, const char* auth_header, char* result_buffer) {
+int curl_get_request(const char* target_host, const char* auth_header, std::string& result_buffer) {
 
-    std::cout << "[curl_handler.h] Target Host: " << target_host << std::endl;
-    std::cout << "[curl_handler.h] GET with headers: " << auth_header << std::endl;
+    //std::cout << "[curl_handler.h] Target Host: " << target_host << std::endl;
+    //std::cout << "[curl_handler.h] GET with headers: " << auth_header << std::endl;
 
     // Step 1: Initialize Winsock
     if (!initWinsock()) {
@@ -142,16 +141,15 @@ int curl_get_request(const char* target_host, const char* auth_header, char* res
         if (res != CURLE_OK) {
             std::cerr << "[curl_handler.h] curl_easy_perform() failed: " << curl_easy_strerror(res) << std::endl;
         } else {
-            std::cout << "[curl_handler.h] HTTP Response Recieved:\n\n" << std::endl;
+            //std::cout << "[curl_handler.h] HTTP Response Recieved\n\n" << std::endl;
         }
 
-        // write to result buffer
-        strcpy(result_buffer, readBuffer.c_str());
+        result_buffer = readBuffer;
 
         // Step 6: Cleanup
         curl_easy_cleanup(curl);
     } else {
-        std::cout << "Failed to initialize libcurl.\n";
+        //std::cout << "Failed to initialize libcurl.\n";
     }
 
     curl_global_cleanup();

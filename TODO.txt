@@ -1,0 +1,2 @@
+- Make Zoho and NinjaOne respective classes (pass file name as constructor. They can have different credential files)
+- Set CURL_POST read buffer as string
